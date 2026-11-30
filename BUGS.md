@@ -1,0 +1,50 @@
+# 🐞 Bugs · event-service
+
+Os bugs do EventService são registrados como **issues** neste repositório, com a label `bug`:
+
+👉 **[Ver bugs abertos](https://github.com/LucasMCFidelis/event-service-eventsCatalog/issues?q=is%3Aissue+is%3Aopen+label%3Abug)** · [Todos os bugs (inclusive fechados)](https://github.com/LucasMCFidelis/event-service-eventsCatalog/issues?q=is%3Aissue+label%3Abug)
+
+Este arquivo não lista bugs: ele só aponta para as issues e traz as recomendações para registrar um novo bug.
+
+---
+
+## ➕ Como registrar um novo bug
+
+1. **Confirme que ainda não existe uma issue** para o mesmo problema. Se existir, comente nela com a nova evidência em vez de abrir outra.
+2. **Reproduza o bug em uma execução da CI** ou localmente com `docker compose --profile test up --build` (veja o [README](README.md#-reproduzindo-os-testes-localmente)).
+3. **Abra a issue pelo template 🐞 Bug:** [nova issue de bug](https://github.com/LucasMCFidelis/event-service-eventsCatalog/issues/new?template=bug.yml). O template já aplica a label `bug` e pede os campos obrigatórios. Ele fica em [`.github/ISSUE_TEMPLATE/bug.yml`](.github/ISSUE_TEMPLATE/bug.yml).
+4. **Uma issue por causa raiz.** Várias asserções que falham pelo mesmo motivo (ex.: a mesma mensagem de erro em várias rotas) ficam na mesma issue. Liste todas no campo *Detectado por*.
+5. **Feche a issue pelo PR de correção** (`Closes #<número>`), assim a CI verde fica ligada à correção.
+
+### Título
+
+Descreva o comportamento errado, não a correção. Diga o que acontece e o que deveria acontecer:
+
+> Atualização de categoria sem alterar o nome retorna `409` em vez de `200`
+
+### Campos do template
+
+| Campo | Obrigatório |
+|---|---|
+| Severidade | ✔️ |
+| Origem (API, collection de testes, mock ou a validar) | ✔️ |
+| Rota / componente | ✔️ |
+| Detectado por (pasta / request + asserção) | ✔️ |
+| Execução de referência (CI run · commit · data) | ✔️ |
+| Cenário de mock (`x-mock-*-scenario`) | |
+| Passos para reproduzir | ✔️ |
+| Resultado esperado | ✔️ |
+| Resultado obtido | ✔️ |
+| Evidência | |
+| Causa provável | |
+| Observações | |
+
+### Dicas
+
+- **Origem:** nem toda asserção falhando é bug da API. Antes de marcar *API (EventService)*, confira se o teste ou o mock está correto. Ex.: um teste que compara texto com diferença de maiúsculas/minúsculas é bug da collection, e a issue vai para o [`collectionTestApiEventService`](https://github.com/LucasMCFidelis/collectionTestApiEventService).
+- **Severidade:**
+  - *Crítica:* falha de segurança ou autorização, ou perda de dados.
+  - *Alta:* regra de negócio quebrada ou contrato de resposta errado.
+  - *Média:* status HTTP ou mensagem de erro fora do esperado.
+  - *Baixa:* inconsistência sem impacto para quem consome a API.
+- **Evidência:** cole o trecho do log em vez de anexar o arquivo inteiro. Os artifacts da CI expiram.
