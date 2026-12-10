@@ -4,7 +4,9 @@ Os bugs do EventService são registrados como **issues** neste repositório, com
 
 👉 **[Ver bugs abertos](https://github.com/LucasMCFidelis/event-service-eventsCatalog/issues?q=is%3Aissue+is%3Aopen+label%3Abug)** · [Todos os bugs (inclusive fechados)](https://github.com/LucasMCFidelis/event-service-eventsCatalog/issues?q=is%3Aissue+label%3Abug)
 
-Este arquivo não lista bugs: ele só aponta para as issues e traz as recomendações para registrar um novo bug.
+Além de abertas como issues, elas são incluídas no **[projeto de bug tracking](https://github.com/users/LucasMCFidelis/projects/6)**, responsável por acompanhar os bugs do *Catálogo de Eventos* como um todo.
+
+Este arquivo não lista bugs: ele só aponta para as issues e o projeto, e traz as recomendações para registrar um novo bug.
 
 ---
 
@@ -13,8 +15,11 @@ Este arquivo não lista bugs: ele só aponta para as issues e traz as recomenda�
 1. **Confirme que ainda não existe uma issue** para o mesmo problema. Se existir, comente nela com a nova evidência em vez de abrir outra.
 2. **Reproduza o bug em uma execução da CI** ou localmente com `docker compose --profile test up --build` (veja o [README](README.md#-reproduzindo-os-testes-localmente)).
 3. **Abra a issue pelo template 🐞 Bug:** [nova issue de bug](https://github.com/LucasMCFidelis/event-service-eventsCatalog/issues/new?template=bug.yml). O template já aplica a label `bug` e pede os campos obrigatórios. Ele fica em [`.github/ISSUE_TEMPLATE/bug.yml`](.github/ISSUE_TEMPLATE/bug.yml).
-4. **Uma issue por causa raiz.** Várias asserções que falham pelo mesmo motivo (ex.: a mesma mensagem de erro em várias rotas) ficam na mesma issue. Liste todas no campo *Detectado por*.
-5. **Feche a issue pelo PR de correção** (`Closes #<número>`), assim a CI verde fica ligada à correção.
+4. **Inclua a issue no [projeto de bug tracking](https://github.com/users/LucasMCFidelis/projects/6)**, pelo campo *Projects* na barra lateral da issue. Se ela já estiver lá, não é preciso fazer nada.
+5. **Uma issue por causa raiz.** Várias asserções que falham pelo mesmo motivo (ex.: a mesma mensagem de erro em várias rotas) ficam na mesma issue. Liste todas no campo *Detectado por*.
+6. **Feche a issue pelo PR de correção** (`Closes #<número>`), assim a CI verde fica ligada à correção.
+
+---
 
 ### Título
 
