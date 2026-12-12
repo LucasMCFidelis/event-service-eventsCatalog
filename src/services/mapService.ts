@@ -4,6 +4,7 @@ import { Coordinates } from "../interfaces/coordinates.js";
 import { Address } from "../interfaces/addressInterface.js";
 import { formatterFullAddress } from "../utils/formatters/formatterFullAddress.js";
 import { GetMapImageProps } from "../interfaces/GetMapImageProps.js";
+import { buildServiceHeaders } from "@lucasmcfidelis/events-catalog-common";
 
 const cache = new NodeCache({ stdTTL: 3600 }); // Cache de 1 hora
 const MAPBOX_API_KEY = process.env.MAPBOX_ACCESS_TOKEN;
@@ -30,11 +31,7 @@ async function getMapImage({ latitude, longitude, eventPrice }: GetMapImageProps
       mapUrl,
       {
         responseType: "arraybuffer",
-        ...(scenario && {
-          headers: {
-            "x-mock-scenario": scenario,
-          },
-        })
+        headers: buildServiceHeaders({ scenario })
       });
 
     // Armazena no cache
@@ -62,13 +59,7 @@ async function getCoordinates({
     fullAddress
   )}.json?access_token=${MAPBOX_API_KEY}`;
 
-  const response = await axios.get(
-    url,
-    scenario ? {
-      headers: {
-        "x-mock-scenario": scenario,
-      },
-    } : {});
+  const response = await axios.get(url, { headers: buildServiceHeaders({ scenario }) });
   const [longitude, latitude] = response.data.features[0]?.center || [
     null,
     null,
@@ -86,13 +77,7 @@ async function validateCoordinates({
     // Reverso geocoding para obter o nome do lugar
     const reverseUrl = `${MAPBOX_API_URL}/geocoding/v5/mapbox.places/${longitude},${latitude}.json?access_token=${MAPBOX_API_KEY}`;
 
-    reverseResponse = await axios.get(
-      reverseUrl,
-      scenario ? {
-        headers: {
-          "x-mock-scenario": scenario,
-        },
-      } : {});
+    reverseResponse = await axios.get(reverseUrl, { headers: buildServiceHeaders({ scenario }) });
   } catch (error) {
     console.error("Erro ao validar coordenadas com Mapbox:", error);
     throw {

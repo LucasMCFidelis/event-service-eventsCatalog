@@ -1,21 +1,14 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { eventService } from "../services/eventService.js";
-import { handleError } from "@lucasmcfidelis/events-catalog-common";
+import { getMockScenario, handleError } from "@lucasmcfidelis/events-catalog-common";
 import { Event } from "@prisma/client";
 
 export async function createEventRoute(
   request: FastifyRequest<{ Body: Event }>,
   reply: FastifyReply
 ) {
-  const scenarioHeader = request.headers["x-mock-mapbox-scenario"];
-
-  const scenario =
-    process.env.ACTIVE_MOCK === "true" && typeof scenarioHeader === "string"
-      ? scenarioHeader
-      : undefined;
-
   try {
-    const event = await eventService.createEvent(request.body, scenario);
+    const event = await eventService.createEvent(request.body, getMockScenario(request, "mapbox"));
     return reply.status(201).send(event);
   } catch (error) {
     return handleError(error, reply);
@@ -50,15 +43,8 @@ export async function deleteEventRoute(request:FastifyRequest<{Params: {id: stri
 }
 
 export async function updateEventRoute(request:FastifyRequest<{Params: {id: string}, Body: Partial<Event>}>, reply: FastifyReply) {
-  const scenarioHeader = request.headers["x-mock-mapbox-scenario"];
-
-  const scenario =
-    process.env.ACTIVE_MOCK === "true" && typeof scenarioHeader === "string"
-      ? scenarioHeader
-      : undefined;
-
   try {
-    const updatedEvent = await eventService.updateEvent(request.params.id, request.body, scenario)
+    const updatedEvent = await eventService.updateEvent(request.params.id, request.body, getMockScenario(request, "mapbox"))
     return reply.status(200).send({message: "Evento atualizado com sucesso", updatedEvent})
   } catch (error) {
     handleError(error, reply)
