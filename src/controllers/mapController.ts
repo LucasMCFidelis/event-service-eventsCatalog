@@ -1,5 +1,5 @@
 import { FastifyRequest, FastifyReply } from "fastify";
-import { handleError } from "../utils/handlers/handleError.js";
+import { handleError } from "@lucasmcfidelis/events-catalog-common";
 import { mapService } from "../services/mapService.js";
 import { GetMapImageProps } from "../interfaces/GetMapImageProps.js";
 

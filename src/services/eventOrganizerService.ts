@@ -1,7 +1,7 @@
 import { EventOrganizer } from "@prisma/client";
 import { schemaEventOrganizer } from "../schemas/schemaEventOrganizerCadastre.js";
 import { prisma } from "../utils/db/prisma.js";
-import { schemaId } from "../schemas/schemaId.js";
+import { schemaId } from "@lucasmcfidelis/events-catalog-common";
 import { schemaEventOrganizerUpdate } from "../schemas/schemaEventOrganizerUpdate.js";
 
 async function checkExistingEventOrganizer(

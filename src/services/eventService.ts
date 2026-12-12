@@ -3,7 +3,7 @@ import { schemaEvent } from "../schemas/schemaEventCadastre.js";
 import { prisma } from "../utils/db/prisma.js";
 import { eventOrganizerService } from "./eventOrganizerService.js";
 import { eventCategoryService } from "./eventCategoryService.js";
-import { schemaId } from "../schemas/schemaId.js";
+import { schemaId } from "@lucasmcfidelis/events-catalog-common";
 import { schemaEventUpdate } from "../schemas/schemaEventUpdate.js";
 import { formatterFullAddress } from "../utils/formatters/formatterFullAddress.js";
 import { mapService } from "./mapService.js";

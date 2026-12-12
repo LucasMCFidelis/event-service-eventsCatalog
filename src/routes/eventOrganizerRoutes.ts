@@ -6,8 +6,7 @@ import {
   listEventOrganizerRoute,
   updateEventOrganizerRoute,
 } from "../controllers/eventOrganizerController.js";
-import { authMiddleware } from "../middlewares/authMiddleware.js";
-import { checkRole } from "../middlewares/checkRole.js";
+import { authMiddleware, checkRole } from "@lucasmcfidelis/events-catalog-common";
 import { EventOrganizer } from "@prisma/client";
 
 export async function eventOrganizerRoutes(server: FastifyInstance) {

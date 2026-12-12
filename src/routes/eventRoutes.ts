@@ -6,8 +6,7 @@ import {
   listEventsRoute,
   updateEventRoute,
 } from "../controllers/eventController.js";
-import { authMiddleware } from "../middlewares/authMiddleware.js";
-import { checkRole } from "../middlewares/checkRole.js";
+import { authMiddleware, checkRole } from "@lucasmcfidelis/events-catalog-common";
 import { Event } from "@prisma/client";
 
 export async function eventRoutes(server: FastifyInstance) {

@@ -1,7 +1,7 @@
 import { EventCategory } from "@prisma/client";
 import { prisma } from "../utils/db/prisma.js";
 import { schemaEventCategory } from "../schemas/schemaEventCategoryCadastre.js";
-import { schemaId } from "../schemas/schemaId.js";
+import { schemaId } from "@lucasmcfidelis/events-catalog-common";
 import { schemaEventCategoryUpdate } from "../schemas/schemaEventCategoryUpdate.js";
 
 async function createEventCategory(

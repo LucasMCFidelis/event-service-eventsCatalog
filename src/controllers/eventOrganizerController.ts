@@ -1,6 +1,6 @@
 import { EventOrganizer } from "@prisma/client";
 import { FastifyReply, FastifyRequest } from "fastify";
-import { handleError } from "../utils/handlers/handleError.js";
+import { handleError } from "@lucasmcfidelis/events-catalog-common";
 import { eventOrganizerService } from "../services/eventOrganizerService.js";
 
 export async function createEventOrganizerRoute(
