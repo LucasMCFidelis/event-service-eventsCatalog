@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { eventCategoryService } from "../services/eventCategoryService.js";
-import { handleError } from "../utils/handlers/handleError.js";
+import { handleError } from "@lucasmcfidelis/events-catalog-common";
 import { EventCategory } from "@prisma/client";
 
 export async function createEventCategoryRoute(
